@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>異鄉日記 — 留學生日常互動誌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-soft: #f3ede3;
+      --text: #1f2937;
+      --text-muted: #5b6472;
+      --primary: #d95d39;
+      --primary-hover: #be4827;
+      --secondary: #2b5954;
+      --accent: #eab308;
+      --border: #e7dfd3;
+      --shadow: 0 12px 32px rgba(31, 41, 55, 0.08);
+      --radius: 18px;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-soft: #283548;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #f97316;
+      --primary-hover: #ea580c;
+      --secondary: #38bdf8;
+      --accent: #facc15;
+      --border: #334155;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Noto Serif TC", Georgia, serif;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(250, 247, 242, 0.85);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease;
+    }
+
+    body.dark header {
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(217, 93, 57, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .fortune-box {
+      background: var(--surface);
+      border: 1px dashed var(--primary);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.94rem;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .fortune-box.show {
+      display: block;
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-img-main {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-float-card {
+      position: absolute;
+      bottom: -18px;
+      left: -18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      max-width: 260px;
+    }
+
+    .hero-float-card strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-float-card span {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Section common */
+    section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+    }
+
+    /* Simulator */
+    .sim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      padding: 14px 16px;
+      border-radius: 14px;
+    }
+
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .bar-track {
+      height: 9px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .sim-body {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .sim-photo {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .sim-time {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .sim-title {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .sim-desc {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .sim-choices {
+      display: grid;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--primary);
+      transform: translateX(4px);
+    }
+
+    .sim-feedback {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(43, 89, 84, 0.12);
+      border-left: 4px solid var(--secondary);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .sim-feedback.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    /* Gallery */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .photo-wrap {
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-card:hover .photo-wrap img {
+      transform: scale(1.05);
+    }
+
+    .photo-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .photo-info {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .photo-info h3 {
+      font-size: 1.05rem;
+    }
+
+    .photo-info p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .photo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .like-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .like-btn.liked {
+      background: rgba(217, 93, 57, 0.14);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Budget + Checklist Split */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .panel-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .country-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .country-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .country-btn.active {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    .slider-row {
+      margin-bottom: 14px;
+    }
+
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .budget-summary {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .budget-total {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      cursor: pointer;
+      font-size: 0.91rem;
+      transition: opacity 0.2s;
+    }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .check-item.done {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    /* Postcard / Confession Wall */
+    .wall-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .note-mood {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    .note-text {
+      font-size: 0.93rem;
+    }
+
+    .note-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 20px;
+      max-width: 780px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.75);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-box img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+    }
+
+    .modal-content {
+      padding: 22px 26px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 0 46px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 30px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .sim-body, .tools-grid, .wall-layout {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-float-card {
+        left: 14px;
+        bottom: 14px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid, .notes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-badge">✈️</span>
+        <span>異鄉日記</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#simulator">24小時生存</a></li>
+        <li><a href="#gallery">留學瞬間</a></li>
+        <li><a href="#tools">開銷與行李</a></li>
+        <li><a href="#wall">心情留言板</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="themeToggle" title="切換白天 / 深夜趕報告模式">🌙 熬夜趕報告</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">🎒 點擊互動，體驗真實的留學生日常</span>
+          <h1>離家萬里之外，<br/>每一天都在悄悄長大。</h1>
+          <p>
+            留學不只是秋日楓葉下的打卡美照，更是圖書館裡的通宵燈火、自己動手煮的家常菜，以及來自世界各地的摯友。現在就一起體驗一日留學生的生活吧！
+          </p>
+          <div class="hero-cta">
+            <a href="#simulator" class="btn btn-primary">🎮 挑戰 24 小時留學日常</a>
+            <button class="btn btn-outline" id="fortuneBtn">🥠 抽一張幸運籤</button>
+          </div>
+          <div class="fortune-box" id="fortuneBox"></div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            class="hero-img-main"
+            src="https://images.unsplash.com/photo-1780817612650-4b4569f0a00b?auto=format&fit=crop&w=1400&q=80"
+            alt="秋天的大學校園"
+          />
+          <div class="hero-float-card">
+            <strong>🍂 開學季</strong>
+            <span>跨越時區的距離，寫下屬於異鄉的 1001 個青春故事。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 24H SIMULATOR -->
+    <section id="simulator">
+      <div class="container">
+        <div class="section-head">
+          <h2>挑戰：異鄉 24 小時生存記</h2>
+          <p>每一個微小選擇都會影響你的荷包、GPA 與心情，今天你能順利過關嗎？</p>
+        </div>
+
+        <div class="sim-card">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label"><span>💵 荷包餘額</span><span id="valMoney">$85</span></div>
+              <div class="bar-track"><div class="bar-fill" id="barMoney" style="width: 85%; background: #16a34a;"></div></div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label"><span>⚡ 體力值</span><span id="valEnergy">80%</span></div>
+              <div class="bar-track"><div class="bar-fill" id="barEnergy" style="width: 80%; background: #eab308;"></div></div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label"><span>🎓 目前 GPA</span><span id="valGpa">3.4</span></div>
+              <div class="bar-track"><div class="bar-fill" id="barGpa" style="width: 85%; background: #2563eb;"></div></div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label"><span>🏠 想家指數</span><span id="valHome">30%</span></div>
+              <div class="bar-track"><div class="bar-fill" id="barHome" style="width: 30%; background: #d95d39;"></div></div>
+            </div>
+          </div>
+
+          <div class="sim-body">
+            <img id="simPhoto" class="sim-photo" src="" alt="留學日常情境" />
+            <div>
+              <div class="sim-time" id="simTime"></div>
+              <h3 class="sim-title" id="simTitle"></h3>
+              <p class="sim-desc" id="simDesc"></p>
+              <div class="sim-choices" id="simChoices"></div>
+              <div class="sim-feedback" id="simFeedback"></div>
+              <div style="margin-top: 14px; display: flex; gap: 10px;">
+                <button class="btn btn-primary" id="nextSceneBtn" style="display: none;">下一時段 ➡️</button>
+                <button class="btn btn-outline" id="resetSimBtn" style="display: none;">🔄 重新挑戰</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2>留學生的日常瞬間</h2>
+          <p>點擊任一張照片閱讀背後的故事，有共鳴的話別忘了按讚收藏！</p>
+        </div>
+
+        <div class="filter-tabs" id="galleryTabs">
+          <button class="tab-btn active" data-filter="all">全部</button>
+          <button class="tab-btn" data-filter="study">📚 學習日常</button>
+          <button class="tab-btn" data-filter="life">🍳 宿舍下廚</button>
+          <button class="tab-btn" data-filter="explore">🚲 城市探索</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- BUDGET + CHECKLIST -->
+    <section id="tools">
+      <div class="container">
+        <div class="section-head">
+          <h2>留學實用生存工具</h2>
+          <p>試算各地每月生活費，順便檢查出國行李還缺了哪些必備神物。</p>
+        </div>
+
+        <div class="tools-grid">
+          <!-- Budget Planner -->
+          <div class="panel">
+            <h3>💰 每月生活費試算（換算美元 USD）</h3>
+            <p class="panel-sub">選擇留學地區預設值，或自行滑動調整各項開銷。</p>
+
+            <div class="country-pills" id="countryPills">
+              <button class="country-btn active" data-rent="750" data-food="350" data-misc="180" data-income="600">🇪🇺 歐洲</button>
+              <button class="country-btn" data-rent="1100" data-food="450" data-misc="250" data-income="800">🇺🇸 美國</button>
+              <button class="country-btn" data-rent="450" data-food="280" data-misc="150" data-income="650">🇯🇵 日本</button>
+              <button class="country-btn" data-rent="320" data-food="240" data-misc="120" data-income="450">🇹🇼 台灣</button>
+              <button class="country-btn" data-rent="950" data-food="400" data-misc="220" data-income="900">🇦🇺 澳洲</button>
+            </div>
+
+            <div class="slider-row">
+              <label><span>🏠 房租 / 學校宿舍</span><span id="lblRent">$750</span></label>
+              <input type="range" id="rngRent" min="150" max="2000" step="10" value="750" />
+            </div>
+            <div class="slider-row">
+              <label><span>🍜 餐飲與超市採買</span><span id="lblFood">$350</span></label>
+              <input type="range" id="rngFood" min="100" max="1000" step="10" value="350" />
+            </div>
+            <div class="slider-row">
+              <label><span>🚌 交通、電信與娛樂</span><span id="lblMisc">$180</span></label>
+              <input type="range" id="rngMisc" min="50" max="700" step="10" value="180" />
+            </div>
+            <div class="slider-row">
+              <label><span>💼 課餘打工收入 (Part-time)</span><span id="lblIncome">$600</span></label>
+              <input type="range" id="rngIncome" min="0" max="1800" step="20" value="600" />
+            </div>
+
+            <div class="budget-summary">
+              <div>
+                <div style="font-size: 0.85rem; color: var(--text-muted);">每月仍需家人或獎學金支持：</div>
+                <div id="budgetAdvice" style="font-size: 0.86rem; font-weight: 600; margin-top: 3px;"></div>
+              </div>
+              <div class="budget-total" id="budgetNet">$680/月</div>
+            </div>
+          </div>
+
+          <!-- Packing Checklist -->
+          <div class="panel">
+            <h3>🧳 留學行李必備清單</h3>
+            <p class="panel-sub">準備進度：<strong id="packProgress">0/7</strong> 項必備物品</p>
+            <div class="bar-track" style="margin-bottom: 12px;">
+              <div class="bar-fill" id="packBar" style="width: 0%; background: var(--secondary);"></div>
+            </div>
+            <ul class="checklist" id="packingList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFESSION / POSTCARD WALL -->
+    <section id="wall">
+      <div class="container">
+        <div class="section-head">
+          <h2>異鄉樹洞與明信片牆</h2>
+          <p>無論你正準備出發、身在異鄉，還是已經學成歸國，都歡迎留下一句話給彼此！</p>
+        </div>
+
+        <div class="wall-layout">
+          <form class="panel" id="noteForm">
+            <h3>✉️ 寫下新留言</h3>
+            <p class="panel-sub">你的明信片將會直接釘在留言牆上。</p>
+
+            <div class="form-group">
+              <label for="noteAuthor">暱稱與所在城市</label>
+              <input class="form-control" id="noteAuthor" type="text" placeholder="例：小宇 • 墨爾本" required maxlength="40" />
+            </div>
+
+            <div class="form-group">
+              <label for="noteMood">此刻的心情</label>
+              <select class="form-control" id="noteMood">
+                <option value="🔥 正在趕報告">🔥 正在趕報告</option>
+                <option value="🏠 有點想家">🏠 有點想家</option>
+                <option value="✨ 為自己感到驕傲">✨ 為自己感到驕傲</option>
+                <option value="🍜 好想念家鄉菜">🍜 好想念家鄉菜</option>
+                <option value="✈️ 即將啟程">✈️ 即將啟程</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="noteText">心情故事 / 給大家的話</label>
+              <textarea class="form-control" id="noteText" placeholder="分享一段回憶或給夥伴的祝福..." required maxlength="220"></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit" style="width: 100%; justify-content: center;">📌 釘上留言牆</button>
+          </form>
+
+          <div class="notes-grid" id="notesGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>用 ❤️ 送給每位勇敢走向世界的追夢人 • 圖片來源：Unsplash</p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal" id="lightboxModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal">✕</button>
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-content">
+        <span class="pill" id="modalTag" style="margin-bottom: 8px;"></span>
+        <h3 id="modalTitle" style="font-size: 1.4rem; margin-bottom: 8px;"></h3>
+        <p id="modalStory" style="color: var(--text-muted);"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const store = {
+      get(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch {
+          return fallback;
+        }
+      },
+      set(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch {}
+      }
+    };
+
+    // 1. DARK MODE
+    const themeToggle = document.getElementById("themeToggle");
+    if (store.get("abroad_dark_tc", false)) {
+      document.body.classList.add("dark");
+      themeToggle.textContent = "☀️ 白天模式";
+    }
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      themeToggle.textContent = isDark ? "☀️ 白天模式" : "🌙 熬夜趕報告";
+      store.set("abroad_dark_tc", isDark);
+    });
+
+    // 2. FORTUNE COOKIE
+    const fortunes = [
+      "🌟 今天上課一定能秒懂教授的講解，筆記順暢到不行！",
+      "🍲 今晚記得好好犒賞自己一頓美味晚餐，你已經很努力了。",
+      "💌 別忘了打通電話給家人，就算只有五分鐘，他們也會超開心。",
+      "📚 偶爾放慢腳步也沒關係——每天進步一點點就已經很棒了。",
+      "🌈 總有一天回頭看這段異鄉歲月，你會笑著感謝那個勇敢的自己。"
+    ];
+    const fortuneBtn = document.getElementById("fortuneBtn");
+    const fortuneBox = document.getElementById("fortuneBox");
+    fortuneBtn.addEventListener("click", () => {
+      const pick = fortunes[Math.floor(Math.random() * fortunes.length)];
+      fortuneBox.textContent = pick;
+      fortuneBox.classList.add("show");
+    });
+
+    // 3. 24H SIMULATOR
+    const scenes = [
+      {
+        time: "07:45 AM • 早八出門前",
+        title: "鬧鐘已經響了第三次...",
+        desc: "窗外只有 6°C，距離早八課程只剩 20 分鐘。你會怎麼選擇？",
+        img: "https://images.unsplash.com/photo-1741638211345-7cf2d13961de?auto=format&fit=crop&w=1200&q=80",
+        choices: [
+          {
+            label: "☕ 順路買一杯 $5 熱拿鐵提神，再狂奔去搭公車",
+            effects: { money: -5, energy: +12, gpa: +0.1, home: 0 },
+            feedback: "瞬間清醒了！不過一大早荷包就先失血 $5。"
+          },
+          {
+            label: "🥪 自己抹吐司配手沖咖啡裝進保溫杯帶走",
+            effects: { money: 0, energy: +6, gpa: +0.1, home: +5 },
+            feedback: "成功省下 $5！熟悉的咖啡香氣讓你突然好想家。"
+          }
+        ]
+      },
+      {
+        time: "14:00 PM • 學校圖書館",
+        title: "漫長的小組報告討論",
+        desc: "大家正為了下週的簡報卡關，但窗外的秋日暖陽美得讓人好想出門走走。",
+        img: "https://images.unsplash.com/photo-1764213077313-41b4dc822d8c?auto=format&fit=crop&w=1200&q=80",
+        choices: [
+          {
+            label: "📚 跟國際組員死守圖書館，直到把大綱搞定為止",
+            effects: { money: 0, energy: -20, gpa: +0.3, home: -5 },
+            feedback: "雖然有點累，但報告進度大躍進，還多交了兩位外國朋友！"
+          },
+          {
+            label: "🚲 提早散會去公園騎車放空，晚上再自己補進度",
+            effects: { money: 0, energy: +15, gpa: -0.1, home: -10 },
+            feedback: "心情完全被治癒了！適時休息也是為了走更長遠的路。"
+          }
+        ]
+      },
+      {
+        time: "18:30 PM • 宿舍小廚房",
+        title: "下課後的饑餓警報",
+        desc: "冰箱裡還有昨晚的剩飯、雞蛋、青菜，以及家人從家鄉寄來的調味料。",
+        img: "https://images.unsplash.com/photo-1794853022128-fdcd3aa63adc?auto=format&fit=crop&w=1200&q=80",
+        choices: [
+          {
+            label: "🍳 親自下廚煮一頓熱騰騰的家常菜，順便裝明天便當",
+            effects: { money: -4, energy: +18, gpa: 0, home: +10 },
+            feedback: "省錢又營養！爆香的蒜味飄滿整層宿舍，室友都跑來問你在煮什麼。"
+          },
+          {
+            label: "🍕 跟室友一起叫外送披薩，今天實在懶得洗碗了",
+            effects: { money: -18, energy: +12, gpa: 0, home: -5 },
+            feedback: "方便又療癒，但月底看信用卡帳單時可能會小小倒抽一口氣。"
+          }
+        ]
+      },
+      {
+        time: "23:15 PM • 檯燈下的書桌",
+        title: "截稿倒數與家人的訊息",
+        desc: "家鄉那頭已是早晨，媽媽傳訊問：「最近吃得飽嗎？會不會太累？」但你的論文還差 300 字。",
+        img: "https://images.unsplash.com/photo-1764096534686-68091ce5ab45?auto=format&fit=crop&w=1200&q=80",
+        choices: [
+          {
+            label: "📞 先視訊聊天 15 分鐘報平安，再回來把論文寫完",
+            effects: { money: 0, energy: +5, gpa: +0.1, home: -15 },
+            feedback: "聽到媽媽的笑聲，感覺瞬間充滿了 200% 的戰鬥力！"
+          },
+          {
+            label: "💻 匆忙回覆「我很好」後戴上耳機衝刺到交件為止",
+            effects: { money: 0, energy: -15, gpa: +0.2, home: +15 },
+            feedback: "在 23:59 準時按下送出！但關掉電腦後，房間突然顯得好安靜..."
+          }
+        ]
+      }
+    ];
+
+    let simState = { step: 0, money: 85, energy: 80, gpa: 3.4, home: 30, answered: false };
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+    function updateStatUI() {
+      document.getElementById("valMoney").textContent = `$${simState.money}`;
+      document.getElementById("barMoney").style.width = `${clamp(simState.money, 0, 100)}%`;
+
+      document.getElementById("valEnergy").textContent = `${simState.energy}%`;
+      document.getElementById("barEnergy").style.width = `${clamp(simState.energy, 0, 100)}%`;
+
+      document.getElementById("valGpa").textContent = simState.gpa.toFixed(1);
+      document.getElementById("barGpa").style.width = `${clamp((simState.gpa / 4.0) * 100, 0, 100)}%`;
+
+      document.getElementById("valHome").textContent = `${simState.home}%`;
+      document.getElementById("barHome").style.width = `${clamp(simState.home, 0, 100)}%`;
+    }
+
+    function renderScene() {
+      const s = scenes[simState.step];
+      simState.answered = false;
+      document.getElementById("simPhoto").src = s.img;
+      document.getElementById("simTime").textContent = s.time;
+      document.getElementById("simTitle").textContent = s.title;
+      document.getElementById("simDesc").textContent = s.desc;
+
+      const feedbackEl = document.getElementById("simFeedback");
+      feedbackEl.classList.remove("show");
+      document.getElementById("nextSceneBtn").style.display = "none";
+      document.getElementById("resetSimBtn").style.display = "none";
+
+      const choicesEl = document.getElementById("simChoices");
+      choicesEl.innerHTML = "";
+      s.choices.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = c.label;
+        btn.addEventListener("click", () => {
+          if (simState.answered) return;
+          simState.answered = true;
+          simState.money = clamp(simState.money + c.effects.money, 0, 120);
+          simState.energy = clamp(simState.energy + c.effects.energy, 5, 100);
+          simState.gpa = clamp(simState.gpa + c.effects.gpa, 1.0, 4.0);
+          simState.home = clamp(simState.home + c.effects.home, 0, 100);
+          updateStatUI();
+
+          feedbackEl.textContent = c.feedback;
+          feedbackEl.classList.add("show");
+
+          if (simState.step < scenes.length - 1) {
+            document.getElementById("nextSceneBtn").style.display = "inline-flex";
+          } else {
+            feedbackEl.textContent += " 🎉 恭喜你順利度過充實的留學一日！";
+            document.getElementById("resetSimBtn").style.display = "inline-flex";
+          }
+        });
+        choicesEl.appendChild(btn);
+      });
+      updateStatUI();
+    }
+
+    document.getElementById("nextSceneBtn").addEventListener("click", () => {
+      simState.step++;
+      renderScene();
+    });
+
+    document.getElementById("resetSimBtn").addEventListener("click", () => {
+      simState = { step: 0, money: 85, energy: 80, gpa: 3.4, home: 30, answered: false };
+      renderScene();
+    });
+
+    renderScene();
+
+    // 4. GALLERY + LIGHTBOX + LIKES
+    const photos = [
+      {
+        id: "p1",
+        category: "study",
+        tag: "📚 學習日常",
+        title: "圖書館的午後時光",
+        short: "期末考週期間，陽光穿過大片落地窗灑在書桌上。",
+        story: "學校圖書館總是期末週的第二個家。只要搶到靠窗的位置，帶上保溫杯和筆電，就能一路待到路燈亮起。",
+        img: "https://images.unsplash.com/photo-1767102060241-130cb9260718?auto=format&fit=crop&w=1200&q=80",
+        likes: 42
+      },
+      {
+        id: "p2",
+        category: "study",
+        tag: "☕ 學習日常",
+        title: "街角咖啡廳的組隊趕工",
+        short: "宿舍太安靜時，就約組員來熟悉的咖啡廳換個環境。",
+        story: "沒靈感的時候，輕柔的背景音樂和咖啡香氣總能讓人重新專注。各國同學也很習慣這種邊喝咖啡邊討論報告的節奏。",
+        img: "https://images.unsplash.com/photo-1751199199992-b32cefa81c72?auto=format&fit=crop&w=1200&q=80",
+        likes: 31
+      },
+      {
+        id: "p3",
+        category: "study",
+        tag: "🌙 深夜趕報告",
+        title: "凌晨一點的書桌檯燈",
+        short: "當整座城市都已入睡，還有幾頁投影片等著收尾。",
+        story: "留學過的人一定都懂凌晨一點盯著螢幕的滋味，一口熱茶配著最後的排版與文獻引用。雖然累，但按下送出的瞬間真的超舒暢！",
+        img: "https://images.unsplash.com/photo-1779444480588-77001f36871b?auto=format&fit=crop&w=1200&q=80",
+        likes: 58
+      },
+      {
+        id: "p4",
+        category: "life",
+        tag: "🍳 宿舍下廚",
+        title: "省錢又道地的備餐日常",
+        short: "從料理小白進化成能一次搞定一週便當的大廚。",
+        story: "週末先做好備餐（Meal Prep）是留學生的頭號生存技能。一次煮好三四天的份量，既省錢又能確保冬天也有足夠的蔬菜。",
+        img: "https://images.unsplash.com/photo-1794853022128-fdcd3aa63adc?auto=format&fit=crop&w=1200&q=80",
+        likes: 49
+      },
+      {
+        id: "p5",
+        category: "explore",
+        tag: "🚲 城市探索",
+        title: "週末騎車迎接日落",
+        short: "忙碌了一整週，沿著石板路穿梭在寧靜的街區。",
+        story: "沒有打工的週末下午，騎著單車漫無目的地逛老城區，看著夕陽把屋頂染成金黃色，是最療癒想家情緒的良藥。",
+        img: "https://images.unsplash.com/photo-1780490213899-5727e597af5b?auto=format&fit=crop&w=1200&q=80",
+        likes: 64
+      },
+      {
+        id: "p6",
+        category: "explore",
+        tag: "🌍 跨文化交流",
+        title: "遇見來自世界各地的夥伴",
+        short: "學會傾聽不同文化的故事，一起在異鄉成長。",
+        story: "留學最珍貴的禮物之一，就是認識來自完全不同文化背景的朋友，聊著聊著才發現，原來大家對考試的焦慮都是一樣的！",
+        img: "https://images.unsplash.com/photo-1752650736054-8fd5334c09fa?auto=format&fit=crop&w=1200&q=80",
+        likes: 37
+      }
+    ];
+
+    let likedPhotos = store.get("abroad_liked_photos_tc", {});
+    let currentFilter = "all";
+
+    function renderGallery() {
+      const grid = document.getElementById("galleryGrid");
+      grid.innerHTML = "";
+      const list = currentFilter === "all" ? photos : photos.filter((p) => p.category === currentFilter);
+
+      list.forEach((p) => {
+        const isLiked = !!likedPhotos[p.id];
+        const count = p.likes + (isLiked ? 1 : 0);
+
+        const card = document.createElement("article");
+        card.className = "photo-card";
+        card.innerHTML = `
+          <div class="photo-wrap">
+            <img src="${p.img}" alt="${p.title}" loading="lazy" />
+            <span class="photo-tag">${p.tag}</span>
+          </div>
+          <div class="photo-info">
+            <div>
+              <h3>${p.title}</h3>
+              <p>${p.short}</p>
+            </div>
+            <div class="photo-footer">
+              <button class="like-btn ${isLiked ? "liked" : ""}" data-id="${p.id}">
+                ${isLiked ? "❤️" : "🤍"} <span>${count}</span>
+              </button>
+              <button class="btn-outline" style="padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; cursor: pointer;">閱讀故事</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector(".photo-wrap").addEventListener("click", () => openModal(p));
+        card.querySelector(".photo-footer .btn-outline").addEventListener("click", () => openModal(p));
+        card.querySelector(".like-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          likedPhotos[p.id] = !likedPhotos[p.id];
+          store.set("abroad_liked_photos_tc", likedPhotos);
+          renderGallery();
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll("#galleryTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#galleryTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderGallery();
+      });
+    });
+
+    const modal = document.getElementById("lightboxModal");
+    function openModal(photo) {
+      document.getElementById("modalImg").src = photo.img;
+      document.getElementById("modalTag").textContent = photo.tag;
+      document.getElementById("modalTitle").textContent = photo.title;
+      document.getElementById("modalStory").textContent = photo.story;
+      modal.classList.add("open");
+    }
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    renderGallery();
+
+    // 5. BUDGET CALCULATOR
+    const rngRent = document.getElementById("rngRent");
+    const rngFood = document.getElementById("rngFood");
+    const rngMisc = document.getElementById("rngMisc");
+    const rngIncome = document.getElementById("rngIncome");
+
+    function updateBudget() {
+      const rent = +rngRent.value;
+      const food = +rngFood.value;
+      const misc = +rngMisc.value;
+      const income = +rngIncome.value;
+
+      document.getElementById("lblRent").textContent = `$${rent}`;
+      document.getElementById("lblFood").textContent = `$${food}`;
+      document.getElementById("lblMisc").textContent = `$${misc}`;
+      document.getElementById("lblIncome").textContent = `$${income}`;
+
+      const totalCost = rent + food + misc;
+      const net = totalCost - income;
+      const netEl = document.getElementById("budgetNet");
+      const adviceEl = document.getElementById("budgetAdvice");
+
+      if (net <= 0) {
+        netEl.textContent = `結餘 +$${Math.abs(net)}/月`;
+        netEl.style.color = "#16a34a";
+        adviceEl.textContent = "太棒了！你的生活費完全可以自給自足。";
+      } else {
+        netEl.textContent = `$${net}/月`;
+        netEl.style.color = "var(--primary)";
+        adviceEl.textContent = net > 1000
+          ? "開銷偏高喔，可以考慮合租分攤房租或減少外食！"
+          : "整體開銷相當合理，在可控範圍內。";
+      }
+    }
+
+    [rngRent, rngFood, rngMisc, rngIncome].forEach((el) => el.addEventListener("input", updateBudget));
+
+    document.querySelectorAll("#countryPills .country-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#countryPills .country-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        rngRent.value = btn.dataset.rent;
+        rngFood.value = btn.dataset.food;
+        rngMisc.value = btn.dataset.misc;
+        rngIncome.value = btn.dataset.income;
+        updateBudget();
+      });
+    });
+
+    updateBudget();
+
+    // 6. PACKING CHECKLIST
+    const packItems = [
+      { id: "c1", text: "護照、簽證與入學通知書紙本備份" },
+      { id: "c2", text: "萬國轉接頭與延長線" },
+      { id: "c3", text: "常用感冒藥、腸胃藥與個人處方藥" },
+      { id: "c4", text: "家鄉味調味料、湯包或泡麵" },
+      { id: "c5", text: "防風保暖外套與耐走的運動鞋" },
+      { id: "c6", text: "國際信用卡與少量當地現金備用" },
+      { id: "c7", text: "一張充滿回憶的家人合照或小物" }
+    ];
+
+    let packDone = store.get("abroad_pack_done_tc", {});
+
+    function renderChecklist() {
+      const ul = document.getElementById("packingList");
+      ul.innerHTML = "";
+      let count = 0;
+
+      packItems.forEach((item) => {
+        const checked = !!packDone[item.id];
+        if (checked) count++;
+        const li = document.createElement("li");
+        li.className = `check-item ${checked ? "done" : ""}`;
+        li.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""} /> <span>${item.text}</span>`;
+        li.addEventListener("click", (e) => {
+          if (e.target.tagName !== "INPUT") {
+            packDone[item.id] = !packDone[item.id];
+          } else {
+            packDone[item.id] = e.target.checked;
+          }
+          store.set("abroad_pack_done_tc", packDone);
+          renderChecklist();
+        });
+        ul.appendChild(li);
+      });
+
+      document.getElementById("packProgress").textContent = `${count}/${packItems.length}`;
+      document.getElementById("packBar").style.width = `${(count / packItems.length) * 100}%`;
+    }
+
+    renderChecklist();
+
+    // 7. POSTCARD / CONFESSION WALL
+    const defaultNotes = [
+      {
+        id: "n1",
+        author: "浩宇 • 東京",
+        mood: "🍜 好想念家鄉菜",
+        text: "晚上十點打工下班遇到毛毛雨，突然好想衝回巷口買一碗熱騰騰的家鄉麵。",
+        date: "今天",
+        likes: 18
+      },
+      {
+        id: "n2",
+        author: "若琳 • 柏林",
+        mood: "✨ 為自己感到驕傲",
+        text: "今天第一次全程用當地語言自己辦完銀行開戶手續，突然覺得自己真的長大了！",
+        date: "昨天",
+        likes: 27
+      },
+      {
+        id: "n3",
+        author: "家豪 • 多倫多",
+        mood: "🔥 正在趕報告",
+        text: "祝福所有正在期中考地獄掙扎的留學生們順利過關，科科拿高分！",
+        date: "2 天前",
+        likes: 15
+      },
+      {
+        id: "n4",
+        author: "子晴 • 台北",
+        mood: "✈️ 即將啟程",
+        text: "再過兩週就要飛了，既期待又有點捨不得離開家，希望能認識更多好朋友！",
+        date: "3 天前",
+        likes: 21
+      }
+    ];
+
+    let notes = store.get("abroad_notes_tc", defaultNotes);
+    let likedNotes = store.get("abroad_liked_notes_tc", {});
+
+    function renderNotes() {
+      const grid = document.getElementById("notesGrid");
+      grid.innerHTML = "";
+      notes.forEach((n) => {
+        const isLiked = !!likedNotes[n.id];
+        const card = document.createElement("div");
+        card.className = "note-card";
+        card.innerHTML = `
+          <div>
+            <span class="note-mood">${n.mood}</span>
+            <p class="note-text" style="margin-top: 10px;"></p>
+          </div>
+          <div class="note-meta">
+            <span><strong class="author-span"></strong> • ${n.date}</span>
+            <button class="like-btn ${isLiked ? "liked" : ""}">
+              ${isLiked ? "❤️" : "🤍"} <span>${n.likes + (isLiked ? 1 : 0)}</span>
+            </button>
+          </div>
+        `;
+        card.querySelector(".note-text").textContent = n.text;
+        card.querySelector(".author-span").textContent = n.author;
+        card.querySelector(".like-btn").addEventListener("click", () => {
+          likedNotes[n.id] = !likedNotes[n.id];
+          store.set("abroad_liked_notes_tc", likedNotes);
+          renderNotes();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("noteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const author = document.getElementById("noteAuthor").value.trim();
+      const mood = document.getElementById("noteMood").value;
+      const text = document.getElementById("noteText").value.trim();
+      if (!author || !text) return;
+
+      notes.unshift({
+        id: "n_" + Date.now(),
+        author,
+        mood,
+        text,
+        date: "剛剛",
+        likes: 0
+      });
+      store.set("abroad_notes_tc", notes);
+      e.target.reset();
+      renderNotes();
+    });
+
+    renderNotes();
+  </script>
+</body>
+</html>
